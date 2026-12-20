@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CKB — Clothing Knows Behaviour</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0B0E',
+            charcoal: '#14161B',
+            gold: {
+              300: '#E8CC88',
+              400: '#D4B062',
+              500: '#C5A059',
+              600: '#A3803B',
+            },
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0A0B0E;
+      color: #F3F4F6;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Subtle gold shimmer gradient text */
+    .gold-text {
+      background: linear-gradient(135deg, #F3DFA2 0%, #C5A059 50%, #E8CC88 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Smooth floating animation for hero logo */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* Custom glow behind logo */
+    .logo-glow {
+      background: radial-gradient(circle, rgba(197, 160, 89, 0.22) 0%, rgba(197, 160, 89, 0.05) 45%, rgba(10, 11, 14, 0) 70%);
+    }
+
+    /* Glassmorphic card */
+    .glass-card {
+      background: rgba(20, 22, 27, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(197, 160, 89, 0.16);
+    }
+    .glass-card:hover {
+      border-color: rgba(197, 160, 89, 0.45);
+    }
+
+    /* Hide scrollbar cleanly */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0A0B0E; }
+    ::-webkit-scrollbar-thumb { background: #2A2D35; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C5A059; }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-obsidian overflow-x-hidden">
+
+  <!-- Toast Notification Container -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="glass-card border-gold-500/50 rounded-2xl px-5 py-3.5 shadow-2xl flex items-center gap-3">
+      <div id="toastIcon" class="w-6 h-6 rounded-full bg-gold-500/20 text-gold-400 flex items-center justify-center text-sm font-bold">✓</div>
+      <p id="toastMessage" class="text-sm font-medium text-white"></p>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-obsidian/80 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-full bg-obsidian border border-gold-500/40 p-1 group-hover:border-gold-400 transition-colors">
+          <!-- Mini SVG Logo -->
+          <svg viewBox="0 0 200 200" class="w-full h-full">
+            <circle cx="100" cy="100" r="90" fill="none" stroke="#C5A059" stroke-width="4" />
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#C5A059" stroke-width="2" />
+            <text x="100" y="114" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="48" fill="#FFFFFF" stroke="#C5A059" stroke-width="2">CKB</text>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-bold tracking-[0.22em] text-lg text-white">CKB</div>
+          <div class="text-[9px] tracking-[0.2em] text-gold-400 uppercase">Clothing Knows Behaviour</div>
+        </div>
+      </a>
+
+      <!-- Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+        <a href="#collection" class="hover:text-gold-400 transition-colors">Collection</a>
+        <a href="#craft" class="hover:text-gold-400 transition-colors">Signature Craft</a>
+        <a href="#group-orders" class="hover:text-gold-400 transition-colors">Group Orders</a>
+        <a href="#contact" class="hover:text-gold-400 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-3">
+        <button id="openOwnerBtn" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-gold-500/30 text-gold-300 hover:bg-gold-500/10 hover:border-gold-400 transition-all flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span class="hidden sm:inline">Owner Portal</span>
+        </button>
+        <a href="#collection" class="px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-gold-500 to-gold-400 text-obsidian hover:brightness-110 transition-all shadow-lg shadow-gold-500/10">
+          Shop Now
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section (Main Impression with Prominent CKB Logo) -->
+  <section id="top" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 overflow-hidden">
+    <!-- Ambient Background Glow -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+      <div class="w-[540px] h-[540px] sm:w-[720px] sm:h-[720px] logo-glow rounded-full"></div>
+    </div>
+
+    <div class="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center">
+      <!-- Grand CKB Crest Logo -->
+      <div class="w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 animate-float mb-8 drop-shadow-[0_0_35px_rgba(197,160,89,0.22)]">
+        <svg viewBox="0 0 400 400" class="w-full h-full">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F3DFA2" />
+              <stop offset="50%" stop-color="#C5A059" />
+              <stop offset="100%" stop-color="#9A7632" />
+            </linearGradient>
+          </defs>
+          <!-- Outer Rings -->
+          <circle cx="200" cy="200" r="184" fill="#0B0C10" stroke="url(#goldGrad)" stroke-width="6" />
+          <circle cx="200" cy="200" r="171" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" />
+          <circle cx="200" cy="200" r="142" fill="none" stroke="url(#goldGrad)" stroke-width="2" />
+
+          <!-- Top Ornament Star & Swirls -->
+          <path d="M200 32 L205 44 L217 49 L205 54 L200 66 L195 54 L183 49 L195 44 Z" fill="url(#goldGrad)" />
+          <path d="M174 52 C156 40, 146 60, 134 48" fill="none" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round" />
+          <path d="M226 52 C244 40, 254 60, 266 48" fill="none" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round" />
+
+          <!-- Four Cardinal Dots -->
+          <circle cx="200" cy="16" r="3" fill="url(#goldGrad)" />
+          <circle cx="200" cy="384" r="3" fill="url(#goldGrad)" />
+          <circle cx="16" cy="200" r="3" fill="url(#goldGrad)" />
+          <circle cx="384" cy="200" r="3" fill="url(#goldGrad)" />
+
+          <!-- Laurel Leaves Left Top -->
+          <g fill="url(#goldGrad)" opacity="0.95">
+            <ellipse cx="110" cy="95" rx="9" ry="3.5" transform="rotate(-35 110 95)" />
+            <ellipse cx="95" cy="112" rx="9" ry="3.5" transform="rotate(-48 95 112)" />
+            <ellipse cx="83" cy="132" rx="9" ry="3.5" transform="rotate(-58 83 132)" />
+            <ellipse cx="122" cy="84" rx="8" ry="3" transform="rotate(-25 122 84)" />
+          </g>
+          <!-- Laurel Leaves Right Top -->
+          <g fill="url(#goldGrad)" opacity="0.95">
+            <ellipse cx="290" cy="95" rx="9" ry="3.5" transform="rotate(35 290 95)" />
+            <ellipse cx="305" cy="112" rx="9" ry="3.5" transform="rotate(48 305 112)" />
+            <ellipse cx="317" cy="132" rx="9" ry="3.5" transform="rotate(58 317 132)" />
+            <ellipse cx="278" cy="84" rx="8" ry="3" transform="rotate(25 278 84)" />
+          </g>
+          <!-- Laurel Leaves Left Bottom -->
+          <g fill="url(#goldGrad)" opacity="0.95">
+            <ellipse cx="110" cy="305" rx="9" ry="3.5" transform="rotate(35 110 305)" />
+            <ellipse cx="95" cy="288" rx="9" ry="3.5" transform="rotate(48 95 288)" />
+            <ellipse cx="83" cy="268" rx="9" ry="3.5" transform="rotate(58 83 268)" />
+            <ellipse cx="126" cy="320" rx="8" ry="3" transform="rotate(25 126 320)" />
+          </g>
+          <!-- Laurel Leaves Right Bottom -->
+          <g fill="url(#goldGrad)" opacity="0.95">
+            <ellipse cx="290" cy="305" rx="9" ry="3.5" transform="rotate(-35 290 305)" />
+            <ellipse cx="305" cy="288" rx="9" ry="3.5" transform="rotate(-48 305 288)" />
+            <ellipse cx="317" cy="268" rx="9" ry="3.5" transform="rotate(-58 317 268)" />
+            <ellipse cx="274" cy="320" rx="8" ry="3" transform="rotate(-25 274 320)" />
+          </g>
+
+          <!-- Main CKB Interlocking Monogram Typography -->
+          <text x="200" y="230" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="112" letter-spacing="4" fill="#FFFFFF" stroke="url(#goldGrad)" stroke-width="5" paint-order="stroke fill">
+            CKB
+          </text>
+          <!-- Inner subtle maroon-gold accent line -->
+          <text x="200" y="230" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="112" letter-spacing="4" fill="#FFFFFF" stroke="#4D1919" stroke-width="1.2" paint-order="stroke fill">
+            CKB
+          </text>
+
+          <!-- Bottom Small CKB -->
+          <text x="200" y="346" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="28" letter-spacing="6" fill="url(#goldGrad)">
+            • CKB •
+          </text>
+        </svg>
+      </div>
+
+      <!-- Headline -->
+      <p class="text-xs sm:text-sm uppercase tracking-[0.35em] text-gold-400 font-medium mb-3">
+        Luxury Heavyweight Streetwear
+      </p>
+      <h1 class="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-wide text-white mb-5">
+        Clothing Knows <span class="gold-text">Behaviour</span>
+      </h1>
+      <p class="max-w-xl text-sm sm:text-base text-gray-400 leading-relaxed mb-9">
+        Minimalist, heavyweight oversized tees crafted with signature gold crest embroidery and bold statement typography. Easy booking. Direct to you.
+      </p>
+
+      <!-- Hero Buttons -->
+      <div class="flex flex-col sm:flex-row items-center gap-4">
+        <a href="#collection" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-gold-500 to-gold-300 text-obsidian font-semibold text-sm tracking-wide hover:scale-[1.02] active:scale-[0.98] transition-transform shadow-xl shadow-gold-500/15">
+          Explore T-Shirts
+        </a>
+        <a href="#craft" class="w-full sm:w-auto px-8 py-3.5 rounded-full border border-white/15 text-gray-200 font-medium text-sm tracking-wide hover:border-gold-400/50 hover:text-gold-300 transition-colors">
+          See Signature Details
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Collection Section -->
+  <section id="collection" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-[0.3em] text-gold-400 mb-2">The Drop</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Signature T-Shirts</h2>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-xs text-gray-400">Tip: Click <strong class="text-gold-400">Front / Back</strong> on any tee to inspect details</span>
+        <button id="quickAddBtn" class="hidden px-4 py-2 rounded-full bg-gold-500 text-obsidian text-xs font-semibold hover:bg-gold-400 transition-colors flex items-center gap-1.5">
+          <span>+</span> Add New Item
+        </button>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Rendered dynamically via JS -->
+    </div>
+  </section>
+
+  <!-- Signature Craft Section (Inspired by the 3 detail shots in pic 2) -->
+  <section id="craft" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <p class="text-xs uppercase tracking-[0.3em] text-gold-400 mb-2">Attention to Detail</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4">Crafted to Stand Out</h2>
+      <p class="text-gray-400 text-sm">Every CKB piece is built for comfort, presence, and lasting quality.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Detail 1: Gold Crest -->
+      <div class="glass-card rounded-3xl p-8 text-center transition-all duration-300">
+        <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-obsidian border border-gold-500/40 flex items-center justify-center">
+          <span class="font-display text-gold-400 font-bold text-lg">CKB</span>
+        </div>
+        <h3 class="font-display text-lg font-semibold text-white mb-2">Embossed Gold Crest</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Precision chest crest in matte gold finish that captures attention without ever feeling loud.
+        </p>
+      </div>
+
+      <!-- Detail 2: Neck Label -->
+      <div class="glass-card rounded-3xl p-8 text-center transition-all duration-300">
+        <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-obsidian border border-white/15 flex flex-col items-center justify-center">
+          <span class="text-[10px] font-bold tracking-widest text-white">CKB®</span>
+          <span class="text-[8px] text-gold-400 mt-0.5">S–XXL</span>
+        </div>
+        <h3 class="font-display text-lg font-semibold text-white mb-2">Woven Collar Tag</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Thick ribbed crew neck paired with our signature woven black-and-white inner label.
+        </p>
+      </div>
+
+      <!-- Detail 3: Sleeve Tab -->
+      <div class="glass-card rounded-3xl p-8 text-center transition-all duration-300">
+        <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-obsidian border border-white/15 flex items-center justify-center">
+          <div class="px-2 py-1 border border-gold-500/50 text-[10px] font-bold tracking-wider text-gold-300 rounded">
+            CKB
+          </div>
+        </div>
+        <h3 class="font-display text-lg font-semibold text-white mb-2">Minimal Sleeve Tag</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Subtle stitched sleeve hem label completing the clean, luxury oversized silhouette.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Group Booking Enquiry Section -->
+  <section id="group-orders" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5 scroll-mt-20">
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-14 items-start">
+      <!-- Intro -->
+      <div class="lg:col-span-2 lg:sticky lg:top-28">
+        <p class="text-xs uppercase tracking-[0.3em] text-gold-400 mb-2">Group Bookings</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4">Dress the Whole Crew</h2>
+        <p class="text-gray-400 text-sm leading-relaxed mb-8">
+          Ordering for a team, college fest, club, crew or company event? Tell us what you need and we'll get back to you with pricing, sizing and delivery timelines for your group.
+        </p>
+        <ul class="space-y-4 text-sm">
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-gold-500/15 text-gold-400 flex items-center justify-center text-xs font-bold">1</span>
+            <span class="text-gray-300">Share your group size, designs and deadline.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-gold-500/15 text-gold-400 flex items-center justify-center text-xs font-bold">2</span>
+            <span class="text-gray-300">We reply with a tailored quote for your order.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-gold-500/15 text-gold-400 flex items-center justify-center text-xs font-bold">3</span>
+            <span class="text-gray-300">Confirm sizes and we deliver straight to you.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Enquiry Form -->
+      <div class="lg:col-span-3 glass-card rounded-3xl p-6 sm:p-8">
+        <form id="groupEnquiryForm" name="group-booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-5">
+          <input type="hidden" name="form-name" value="group-booking" />
+          <input type="hidden" name="subject" value="New CKB group booking enquiry (%{submissionId})" />
+          <p class="hidden"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="groupName" class="block text-xs text-gray-400 mb-1.5">Your Name *</label>
+              <input id="groupName" name="name" type="text" required autocomplete="name" placeholder="Full name" class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-400" />
+            </div>
+            <div>
+              <label for="groupOrg" class="block text-xs text-gray-400 mb-1.5">Group / Organisation</label>
+              <input id="groupOrg" name="organisation" type="text" autocomplete="organization" placeholder="e.g. College fest committee" class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-400" />
+            </div>
+            <div>
+              <label for="groupEmail" class="block text-xs text-gray-400 mb-1.5">Email *</label>
+              <input id="groupEmail" name="email" type="email" required autocomplete="email" placeholder="you@example.com" class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-400" />
+            </div>
+            <div>
+              <label for="groupPhone" class="block text-xs text-gray-400 mb-1.5">Contact Number *</label>
+              <input id="groupPhone" name="phone" type="tel" required autocomplete="tel" placeholder="e.g. 9876543210" class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-400" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="groupType" class="block text-xs text-gray-400 mb-1.5">Occasion *</label>
+              <select id="groupType" name="occasion" required class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-400">
+                <option value="" disabled selected>Select one</option>
+                <option value="Sports team">Sports team</option>
+                <option value="College / school">College / school</option>
+                <option value="Corporate / company">Corporate / company</option>
+                <option value="Event / fest">Event / fest</option>
+                <option value="Friends / crew">Friends / crew</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="groupQty" class="block text-xs text-gray-400 mb-1.5">Approx. Quantity *</label>
+              <input id="groupQty" name="quantity" type="number" min="2" required inputmode="numeric" placeholder="e.g. 25" class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-400" />
+            </div>
+            <div>
+              <label for="groupDate" class="block text-xs text-gray-400 mb-1.5">Needed By</label>
+              <input id="groupDate" name="needed_by" type="date" class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-400 [color-scheme:dark]" />
+            </div>
+          </div>
+
+          <div>
+            <label for="groupDesign" class="block text-xs text-gray-400 mb-1.5">Preferred Design</label>
+            <select id="groupDesign" name="design" class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-400">
+              <option value="Not sure yet">Not sure yet</option>
+              <option value="Mix of designs">Mix of designs</option>
+              <option value="Obsidian Crest Tee">Obsidian Crest Tee</option>
+              <option value="Acid Wash Attitude Tee">Acid Wash Attitude Tee</option>
+              <option value="Sandstone Minimal Tee">Sandstone Minimal Tee</option>
+              <option value="Vertical Script Tee">Vertical Script Tee</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="groupMessage" class="block text-xs text-gray-400 mb-1.5">Tell us about your group</label>
+            <textarea id="groupMessage" name="message" rows="4" placeholder="Rough size split (e.g. 10 M, 8 L, 7 XL), delivery city, and anything else we should know" class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-400"></textarea>
+          </div>
+
+          <p id="groupFormError" class="hidden text-sm text-red-400">Something went wrong sending your enquiry. Please try again, or reach us using the contact details below.</p>
+
+          <button id="groupSubmitBtn" type="submit" class="w-full py-3.5 rounded-full bg-gradient-to-r from-gold-500 to-gold-300 text-obsidian font-semibold text-sm hover:brightness-110 transition-all shadow-lg disabled:opacity-60 disabled:cursor-not-allowed">
+            Send Group Enquiry
+          </button>
+        </form>
+
+        <!-- Success state -->
+        <div id="groupEnquirySuccess" class="hidden text-center py-10" role="status">
+          <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-gold-500/15 text-gold-400 flex items-center justify-center text-2xl font-bold">✓</div>
+          <h3 class="font-display text-2xl font-bold text-white mb-2">Enquiry Received</h3>
+          <p class="text-gray-400 text-sm max-w-sm mx-auto mb-6">Thanks for reaching out. We'll get back to you shortly with a quote for your group.</p>
+          <button id="groupEnquiryAgain" type="button" class="px-6 py-2.5 rounded-full border border-white/15 text-gray-300 text-sm hover:text-white hover:border-gold-400/50 transition-colors">
+            Send another enquiry
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Simple Contact & Footer -->
+  <footer id="contact" class="border-t border-white/5 bg-charcoal/50 py-14 px-4 sm:px-6 lg:px-8 mt-12">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+      <div>
+        <div class="font-display text-2xl font-bold tracking-[0.2em] text-white">CKB®</div>
+        <div class="text-xs tracking-[0.25em] text-gold-400 uppercase mt-1">Clothing Knows Behaviour</div>
+        <p class="text-xs text-gray-500 mt-3">Direct bookings are delivered straight to the store owner.</p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center gap-4 text-sm">
+        <a id="footerEmailLink" href="mailto:kunaldhandhari@gmail.com" class="px-5 py-2.5 rounded-full glass-card text-gray-200 hover:text-gold-400 transition-colors flex items-center gap-2">
+          <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span id="footerEmailText">kunaldhandhari@gmail.com</span>
+        </a>
+        <a id="footerPhoneLink" href="#" class="px-5 py-2.5 rounded-full glass-card text-gray-200 hover:text-gold-400 transition-colors flex items-center gap-2">
+          <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+          <span id="footerPhoneText">+91 (Set in Owner Portal)</span>
+        </a>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto mt-10 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-2">
+      <span>© 2026 CKB — Clothing Knows Behaviour. All rights reserved.</span>
+      <button id="footerOwnerBtn" class="hover:text-gold-400 underline underline-offset-4 transition-colors">
+        Manage Store / Transfer Ownership
+      </button>
+    </div>
+  </footer>
+
+  <!-- ===================== CUSTOMER BOOKING MODAL ===================== -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="glass-card rounded-3xl w-full max-w-lg p-6 sm:p-8 relative my-8 border-gold-500/30 shadow-2xl">
+      <button onclick="closeModal('bookingModal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 text-gray-300 flex items-center justify-center transition-colors">✕</button>
+
+      <!-- Booking Form View -->
+      <div id="bookingFormView">
+        <p class="text-xs uppercase tracking-[0.25em] text-gold-400 mb-1">Book Your Piece</p>
+        <h3 id="bookingProductName" class="font-display text-2xl font-bold text-white mb-1">Product Name</h3>
+        <p class="text-gold-400 font-semibold text-lg mb-5">₹<span id="bookingProductPrice">999</span></p>
+
+        <form id="bookingForm" class="space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-gray-400 mb-1.5">Size</label>
+              <select id="bookSize" required class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400">
+                <option value="S">S (Small)</option>
+                <option value="M">M (Medium)</option>
+                <option value="L" selected>L (Large)</option>
+                <option value="XL">XL (Extra Large)</option>
+                <option value="XXL">XXL</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1.5">Quantity</label>
+              <input id="bookQty" type="number" min="1" max="20" value="1" required class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-gray-400 mb-1.5">Full Name *</label>
+            <input id="bookName" type="text" required placeholder="Enter your full name" class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-400" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-gray-400 mb-1.5">Contact Number *</label>
+            <input id="bookPhone" type="tel" required placeholder="e.g. 9876543210" class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-400" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-gray-400 mb-1.5">Delivery Address *</label>
+            <textarea id="bookAddress" rows="2" required placeholder="House/Flat, Street, City, Pincode" class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-400"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs text-gray-400 mb-1.5">Payment Type *</label>
+            <select id="bookPayment" required class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400">
+              <option value="UPI">UPI (GPay / PhonePe / Paytm)</option>
+              <option value="Netbanking">Netbanking</option>
+              <option value="Card">Debit / Credit Card</option>
+              <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+            </select>
+          </div>
+
+          <div class="pt-2 border-t border-white/10 flex items-center justify-between text-sm">
+            <span class="text-gray-400">Total Amount</span>
+            <span class="text-xl font-bold gold-text">₹<span id="bookingTotal">999</span></span>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-full bg-gradient-to-r from-gold-500 to-gold-300 text-obsidian font-semibold text-sm hover:brightness-110 transition-all shadow-lg">
+            Confirm Booking
+          </button>
+        </form>
+      </div>
+
+      <!-- Booking Success View -->
+      <div id="bookingSuccessView" class="hidden text-center py-4">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gold-500/20 border border-gold-400 text-gold-400 flex items-center justify-center text-3xl">✓</div>
+        <h3 class="font-display text-2xl font-bold text-white mb-2">Booking Confirmed!</h3>
+        <p class="text-sm text-gray-400 mb-6">
+          Your order <span id="confirmedOrderId" class="text-gold-400 font-semibold"></span> has been saved. Send it directly to the owner below so it gets processed right away.
+        </p>
+
+        <div class="space-y-3">
+          <a id="sendEmailOrderBtn" href="#" target="_blank" class="w-full py-3 rounded-full bg-gradient-to-r from-gold-500 to-gold-300 text-obsidian font-semibold text-sm flex items-center justify-center gap-2 hover:brightness-110 transition-all">
+            Send Order via Email
+          </a>
+          <a id="sendWhatsappOrderBtn" href="#" target="_blank" class="w-full py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all">
+            Send Order via WhatsApp
+          </a>
+          <button onclick="closeModal('bookingModal')" class="w-full py-2.5 rounded-full border border-white/15 text-gray-300 text-sm hover:text-white transition-colors">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== OWNER LOGIN MODAL ===================== -->
+  <div id="ownerLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-3xl w-full max-w-sm p-7 relative border-gold-500/30">
+      <button onclick="closeModal('ownerLoginModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-gray-300 flex items-center justify-center">✕</button>
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <h3 class="font-display text-xl font-bold text-white">Owner Portal</h3>
+        <p class="text-xs text-gray-400 mt-1">Default PIN: <span class="text-gold-400 font-semibold">1234</span> (changeable inside)</p>
+      </div>
+      <form id="ownerLoginForm" class="space-y-4">
+        <input id="ownerPinInput" type="password" inputmode="numeric" required placeholder="Enter Owner PIN" class="w-full text-center tracking-[0.4em] rounded-xl bg-obsidian border border-white/10 px-4 py-3 text-white focus:outline-none focus:border-gold-400" />
+        <button type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-gold-500 to-gold-300 text-obsidian font-semibold text-sm hover:brightness-110 transition-all">
+          Unlock Panel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== OWNER DASHBOARD MODAL ===================== -->
+  <div id="ownerDashboardModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="glass-card rounded-3xl w-full max-w-3xl p-6 sm:p-8 relative my-8 border-gold-500/40 shadow-2xl">
+      <button onclick="closeModal('ownerDashboardModal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 text-gray-300 flex items-center justify-center">✕</button>
+
+      <div class="mb-6">
+        <p class="text-xs uppercase tracking-[0.25em] text-gold-400 mb-1">Admin Control</p>
+        <h3 class="font-display text-2xl font-bold text-white">CKB Owner Dashboard</h3>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex flex-wrap gap-2 mb-6 border-b border-white/10 pb-3">
+        <button onclick="switchOwnerTab('products')" id="tabBtnProducts" class="px-4 py-2 rounded-full text-xs font-semibold bg-gold-500 text-obsidian transition-colors">
+          Products & Prices
+        </button>
+        <button onclick="switchOwnerTab('add')" id="tabBtnAdd" class="px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition-colors">
+          + Add New Item
+        </button>
+        <button onclick="switchOwnerTab('orders')" id="tabBtnOrders" class="px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition-colors">
+          Bookings (<span id="orderCountBadge">0</span>)
+        </button>
+        <button onclick="switchOwnerTab('transfer')" id="tabBtnTransfer" class="px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition-colors">
+          Transfer Ownership
+        </button>
+      </div>
+
+      <!-- TAB 1: Edit Prices / Products -->
+      <div id="ownerTabProducts" class="space-y-3 max-h-[55vh] overflow-y-auto pr-1">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- TAB 2: Add New Product -->
+      <div id="ownerTabAdd" class="hidden">
+        <form id="addProductForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">Product Name *</label>
+              <input id="newProdName" type="text" required placeholder="e.g. Royal Olive Crest Tee" class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" />
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">Price (₹) *</label>
+              <input id="newProdPrice" type="number" min="1" required placeholder="e.g. 1199" class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">T-Shirt Color</label>
+              <select id="newProdColor" class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400">
+                <option value="#111215">Obsidian Black</option>
+                <option value="#3A3D42">Washed Charcoal</option>
+                <option value="#DCD3C1">Sandstone Cream</option>
+                <option value="#2C3531">Midnight Olive</option>
+                <option value="#1E293B">Deep Navy</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">Back Print Text</label>
+              <input id="newProdBackText" type="text" placeholder="e.g. CLOTHING KNOWS BEHAVIOUR" class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Short Description</label>
+            <input id="newProdDesc" type="text" placeholder="240 GSM Heavyweight Cotton · Oversized Fit" class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" />
+          </div>
+          <!-- Photo Upload Option for Front & Back -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">Front Photo (Optional)</label>
+              <input id="newProdFrontImg" type="file" accept="image/*" class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-gold-500/20 file:text-gold-300 hover:file:bg-gold-500/30 cursor-pointer bg-obsidian border border-white/10 rounded-xl p-1.5" />
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">Back Photo (Optional)</label>
+              <input id="newProdBackImg" type="file" accept="image/*" class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-gold-500/20 file:text-gold-300 hover:file:bg-gold-500/30 cursor-pointer bg-obsidian border border-white/10 rounded-xl p-1.5" />
+            </div>
+          </div>
+          <p class="text-[11px] text-gray-500">Upload photos from your phone or PC to display your real t-shirt design. If left blank, the built-in t-shirt mockup will be used.</p>
+          <button type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-gold-500 to-gold-300 text-obsidian font-semibold text-sm hover:brightness-110 transition-all">
+            Add Product to Store
+          </button>
+        </form>
+      </div>
+
+      <!-- TAB 3: Bookings Log -->
+      <div id="ownerTabOrders" class="hidden space-y-3 max-h-[55vh] overflow-y-auto pr-1">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- TAB 4: Transfer Ownership / Order Receiver Settings -->
+      <div id="ownerTabTransfer" class="hidden">
+        <p class="text-xs text-gray-400 mb-4 leading-relaxed">
+          Update these details anytime to receive customer bookings on a new email or phone number, or to transfer store ownership to someone else.
+        </p>
+        <form id="ownershipForm" class="space-y-4">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Owner Receiving Email *</label>
+            <input id="ownerEmailInput" type="email" required class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Owner WhatsApp / Phone Number (with country code, e.g. 919876543210)</label>
+            <input id="ownerPhoneInput" type="tel" placeholder="919876543210" class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Owner UPI ID (Optional)</label>
+            <input id="ownerUpiInput" type="text" placeholder="yourname@upi" class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">Admin Access PIN *</label>
+            <input id="ownerNewPinInput" type="text" required class="w-full rounded-xl bg-obsidian border border-white/10 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-gold-500 to-gold-300 text-obsidian font-semibold text-sm hover:brightness-110 transition-all">
+            Save Owner & Transfer Settings
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== APPLICATION SCRIPT ===================== -->
+  <script>
+    // ---------- DEFAULT DATA ----------
+    const DEFAULT_OWNER = {
+      email: 'kunaldhandhari@gmail.com',
+      phone: '',
+      upi: '',
+      pin: '1234',
+    };
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'ckb-1',
+        name: 'Obsidian Crest Tee',
+        price: 999,
+        color: '#111215',
+        accent: '#C5A059',
+        backText: 'CLOTHING KNOWS\nBEHAVIOUR',
+        backStyle: 'classic',
+        desc: '240 GSM Jet Black · Oversized Fit',
+      },
+      {
+        id: 'ckb-2',
+        name: 'Acid Wash Attitude Tee',
+        price: 1099,
+        color: '#3A3D42',
+        accent: '#E2E4E8',
+        backText: 'WEAR\nTHE\nATTITUDE',
+        backStyle: 'attitude',
+        desc: '240 GSM Washed Charcoal · Drop Shoulder',
+      },
+      {
+        id: 'ckb-3',
+        name: 'Sandstone Minimal Tee',
+        price: 999,
+        color: '#DCD3C1',
+        accent: '#18181B',
+        backText: 'CKB',
+        backStyle: 'minimal',
+        desc: '240 GSM Cream Cotton · Clean Back Line',
+      },
+      {
+        id: 'ckb-4',
+        name: 'Vertical Script Tee',
+        price: 1149,
+        color: '#111215',
+        accent: '#D4B062',
+        backText: 'CLOTHING KNOWS BEHAVIOUR',
+        backStyle: 'vertical',
+        desc: '260 GSM Heavyweight Black · Spine Print',
+      },
+    ];
+
+    // ---------- STATE ----------
+    let ownerSettings = JSON.parse(localStorage.getItem('ckb_owner')) || DEFAULT_OWNER;
+    let products = JSON.parse(localStorage.getItem('ckb_products')) || DEFAULT_PRODUCTS;
+    let orders = JSON.parse(localStorage.getItem('ckb_orders')) || [];
+    let isOwnerUnlocked = false;
+    let currentBookingProduct = null;
+    let productViewState = {}; // tracks 'front' or 'back' per card
+
+    function saveState() {
+      localStorage.setItem('ckb_owner', JSON.stringify(ownerSettings));
+      localStorage.setItem('ckb_products', JSON.stringify(products));
+      localStorage.setItem('ckb_orders', JSON.stringify(orders));
+    }
+
+    // ---------- TOAST ----------
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      }, 10);
+      setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 3000);
+    }
+
+    // ---------- MODAL HELPERS ----------
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    // ---------- SVG T-SHIRT GENERATOR ----------
+    function buildShirtSVG(product, side = 'front') {
+      const fill = product.color || '#111215';
+      const isLight = fill.toLowerCase() === '#dcd3c1';
+      const stroke = isLight ? '#B5AA96' : 'rgba(255,255,255,0.08)';
+      const printColor = product.accent || (isLight ? '#18181B' : '#C5A059');
+
+      let artwork = '';
+      if (side === 'front') {
+        // Small chest crest logo
+        artwork = `
+          <g transform="translate(132, 92)">
+            <circle cx="0" cy="0" r="16" fill="none" stroke="${printColor}" stroke-width="1.6" />
+            <circle cx="0" cy="0" r="13" fill="none" stroke="${printColor}" stroke-width="0.7" />
+            <text x="0" y="4" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="9.5" fill="${printColor}">CKB</text>
+          </g>
+        `;
+      } else {
+        if (product.backStyle === 'vertical') {
+          artwork = `
+            <text x="100" y="128" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="6.8" letter-spacing="2.8" fill="${printColor}" transform="rotate(90 100 128)">
+              ${product.backText}
+            </text>
+            <line x1="88" y1="204" x2="112" y2="204" stroke="${printColor}" stroke-width="1" />
+            <text x="100" y="218" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="8" letter-spacing="2" fill="${printColor}">CKB</text>
+          `;
+        } else if (product.backStyle === 'minimal') {
+          artwork = `
+            <text x="100" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14" letter-spacing="5" fill="${printColor}">
+              ${product.backText || 'CKB'}
+            </text>
+            <line x1="100" y1="122" x2="100" y2="178" stroke="${printColor}" stroke-width="1.3" />
+          `;
+        } else {
+          const lines = (product.backText || 'CLOTHING KNOWS\nBEHAVIOUR').split('\n');
+          const tspans = lines.map((line, i) => `<tspan x="100" dy="${i === 0 ? 0 : 12}">${line}</tspan>`).join('');
+          artwork = `
+            <text x="100" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="8.2" letter-spacing="2.4" fill="${printColor}">
+              ${tspans}
+            </text>
+            <line x1="78" y1="145" x2="122" y2="145" stroke="${printColor}" stroke-width="0.9" opacity="0.8" />
+          `;
+        }
+      }
+
+      return `
+        <svg viewBox="0 0 200 245" class="w-full h-56 drop-shadow-[0_18px_22px_rgba(0,0,0,0.55)] transition-transform duration-300 group-hover:scale-[1.03]">
+          <!-- Shirt Body & Sleeves -->
+          <path d="M58 28 Q100 44 142 28 L168 38 L194 94 L160 112 L148 86 L148 228 L52 228 L52 86 L40 112 L6 94 L32 38 Z"
+                fill="${fill}" stroke="${stroke}" stroke-width="1.5" stroke-linejoin="round" />
+          <!-- Collar Rib -->
+          <path d="M68 30 Q100 50 132 30 Q100 38 68 30 Z"
+                fill="${isLight ? '#C9C0AD' : '#09090B'}" opacity="0.65" />
+          ${artwork}
+        </svg>
+      `;
+    }
+
+    // ---------- RENDER STOREFRONT ----------
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = products.map((p) => {
+        const side = productViewState[p.id] || 'front';
+        const imgSrc = side === 'front' ? p.frontImg : (p.backImg || p.frontImg);
+        const mediaHtml = imgSrc
+          ? `<img src="${imgSrc}" alt="${p.name} (${side})" class="w-full h-56 object-contain rounded-xl transition-transform duration-300 group-hover:scale-[1.03]" />`
+          : buildShirtSVG(p, side);
+        return `
+          <div class="glass-card rounded-3xl p-5 flex flex-col justify-between group transition-all duration-300">
+            <div>
+              <!-- Front / Back Toggle -->
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[10px] uppercase tracking-[0.2em] text-gold-400 font-medium">${side === 'front' ? 'Front View' : 'Back View'}</span>
+                <button onclick="toggleShirtSide('${p.id}')" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-gold-500/20 text-[10px] font-medium text-gray-300 hover:text-gold-300 border border-white/10 transition-colors">
+                  Flip to ${side === 'front' ? 'Back' : 'Front'}
+                </button>
+              </div>
+
+              <!-- Shirt Visual -->
+              <div onclick="toggleShirtSide('${p.id}')" class="cursor-pointer py-2 flex items-center justify-center rounded-2xl bg-gradient-to-b from-white/[0.03] to-transparent mb-4">
+                ${mediaHtml}
+              </div>
+
+              <!-- Info -->
+              <h3 class="font-display text-lg font-semibold text-white leading-snug">${p.name}</h3>
+              <p class="text-xs text-gray-400 mt-1 mb-4">${p.desc || '240 GSM Heavyweight Cotton'}</p>
+            </div>
+
+            <!-- Price & Book Button -->
+            <div class="flex items-center justify-between pt-3 border-t border-white/10">
+              <div>
+                <span class="text-[10px] text-gray-500 block uppercase tracking-wider">Price</span>
+                <span class="text-xl font-bold gold-text">₹${p.price}</span>
+              </div>
+              <button onclick="openBooking('${p.id}')" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-gold-500 to-gold-300 text-obsidian font-semibold text-xs tracking-wide hover:brightness-110 active:scale-95 transition-all">
+                Book Now
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      populateGroupDesigns();
+    }
+
+    window.toggleShirtSide = function (id) {
+      productViewState[id] = (productViewState[id] || 'front') === 'front' ? 'back' : 'front';
+      renderProducts();
+    };
+
+    function updateFooterContact() {
+      const emailEl = document.getElementById('footerEmailText');
+      const emailLink = document.getElementById('footerEmailLink');
+      const phoneEl = document.getElementById('footerPhoneText');
+      const phoneLink = document.getElementById('footerPhoneLink');
+
+      emailEl.textContent = ownerSettings.email;
+      emailLink.href = `mailto:${ownerSettings.email}`;
+
+      if (ownerSettings.phone && ownerSettings.phone.trim() !== '') {
+        phoneEl.textContent = `+${ownerSettings.phone.replace(/\D/g, '')}`;
+        phoneLink.href = `https://wa.me/${ownerSettings.phone.replace(/\D/g, '')}`;
+        phoneLink.target = '_blank';
+      } else {
+        phoneEl.textContent = 'Add Number in Owner Portal';
+        phoneLink.href = '#contact';
+      }
+    }
+
+    // ---------- CUSTOMER BOOKING LOGIC ----------
+    window.openBooking = function (productId) {
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
+      currentBookingProduct = product;
+
+      document.getElementById('bookingFormView').classList.remove('hidden');
+      document.getElementById('bookingSuccessView').classList.add('hidden');
+      document.getElementById('bookingProductName').textContent = product.name;
+      document.getElementById('bookingProductPrice').textContent = product.price;
+      document.getElementById('bookQty').value = 1;
+      document.getElementById('bookingTotal').textContent = product.price;
+
+      openModal('bookingModal');
+    };
+
+    document.getElementById('bookQty').addEventListener('input', () => {
+      if (!currentBookingProduct) return;
+      const qty = Math.max(1, parseInt(document.getElementById('bookQty').value || '1', 10));
+      document.getElementById('bookingTotal').textContent = currentBookingProduct.price * qty;
+    });
+
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!currentBookingProduct) return;
+
+      const qty = Math.max(1, parseInt(document.getElementById('bookQty').value || '1', 10));
+      const total = currentBookingProduct.price * qty;
+      const orderId = 'CKB-' + Math.floor(100000 + Math.random() * 900000);
+
+      const newOrder = {
+        id: orderId,
+        date: new Date().toLocaleString('en-IN'),
+        product: currentBookingProduct.name,
+        size: document.getElementById('bookSize').value,
+        qty,
+        total,
+        customerName: document.getElementById('bookName').value.trim(),
+        phone: document.getElementById('bookPhone').value.trim(),
+        address: document.getElementById('bookAddress').value.trim(),
+        payment: document.getElementById('bookPayment').value,
+      };
+
+      orders.unshift(newOrder);
+      saveState();
+
+      // Build formatted order summary for Email & WhatsApp
+      const summary = [
+        `New CKB Order: ${newOrder.id}`,
+        `Product: ${newOrder.product}`,
+        `Size: ${newOrder.size} | Qty: ${newOrder.qty}`,
+        `Total: ₹${newOrder.total}`,
+        `Payment Type: ${newOrder.payment}`,
+        `---`,
+        `Customer: ${newOrder.customerName}`,
+        `Phone: ${newOrder.phone}`,
+        `Address: ${newOrder.address}`,
+      ].join('\n');
+
+      const mailto = `mailto:${encodeURIComponent(ownerSettings.email)}?subject=${encodeURIComponent('New CKB Booking: ' + newOrder.id)}&body=${encodeURIComponent(summary)}`;
+      document.getElementById('sendEmailOrderBtn').href = mailto;
+
+      const cleanPhone = (ownerSettings.phone || '').replace(/\D/g, '');
+      const waBtn = document.getElementById('sendWhatsappOrderBtn');
+      if (cleanPhone) {
+        waBtn.href = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(summary)}`;
+        waBtn.classList.remove('hidden');
+      } else {
+        waBtn.classList.add('hidden');
+      }
+
+      document.getElementById('confirmedOrderId').textContent = orderId;
+      document.getElementById('bookingFormView').classList.add('hidden');
+      document.getElementById('bookingSuccessView').classList.remove('hidden');
+      document.getElementById('bookingForm').reset();
+      showToast('Booking saved! Send it to the owner.');
+    });
+
+    // ---------- OWNER PORTAL LOGIC ----------
+    function triggerOwnerPortal() {
+      if (isOwnerUnlocked) {
+        renderOwnerDashboard();
+        openModal('ownerDashboardModal');
+      } else {
+        document.getElementById('ownerPinInput').value = '';
+        openModal('ownerLoginModal');
+      }
+    }
+
+    document.getElementById('openOwnerBtn').addEventListener('click', triggerOwnerPortal);
+    document.getElementById('footerOwnerBtn').addEventListener('click', triggerOwnerPortal);
+
+    document.getElementById('ownerLoginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entered = document.getElementById('ownerPinInput').value.trim();
+      if (entered === ownerSettings.pin) {
+        isOwnerUnlocked = true;
+        closeModal('ownerLoginModal');
+        document.getElementById('quickAddBtn').classList.remove('hidden');
+        renderOwnerDashboard();
+        openModal('ownerDashboardModal');
+        showToast('Owner Portal unlocked');
+      } else {
+        showToast('Incorrect PIN. Default is 1234.');
+      }
+    });
+
+    document.getElementById('quickAddBtn').addEventListener('click', () => {
+      renderOwnerDashboard();
+      switchOwnerTab('add');
+      openModal('ownerDashboardModal');
+    });
+
+    window.switchOwnerTab = function (tab) {
+      const tabs = ['products', 'add', 'orders', 'transfer'];
+      tabs.forEach((t) => {
+        const panel = document.getElementById('ownerTab' + t.charAt(0).toUpperCase() + t.slice(1));
+        const btn = document.getElementById('tabBtn' + t.charAt(0).toUpperCase() + t.slice(1));
+        if (t === tab) {
+          panel.classList.remove('hidden');
+          btn.className = 'px-4 py-2 rounded-full text-xs font-semibold bg-gold-500 text-obsidian transition-colors';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition-colors';
+        }
+      });
+    };
+
+    function renderOwnerDashboard() {
+      // Tab 1: Products & Price Editing
+      const prodContainer = document.getElementById('ownerTabProducts');
+      prodContainer.innerHTML = products.map((p) => `
+        <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="font-semibold text-white text-sm">${p.name}</div>
+            <div class="text-xs text-gray-400">${p.desc || ''}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-gray-400">₹</span>
+            <input type="number" min="1" value="${p.price}" id="priceInput-${p.id}" class="w-24 rounded-lg bg-charcoal border border-white/15 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-gold-400" />
+            <button onclick="updateProductPrice('${p.id}')" class="px-3 py-1.5 rounded-lg bg-gold-500/20 text-gold-300 hover:bg-gold-500 hover:text-obsidian text-xs font-semibold transition-colors">
+              Save
+            </button>
+            <button onclick="deleteProduct('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-500/15 text-red-400 hover:bg-red-500 hover:text-white text-xs transition-colors">
+              Delete
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      // Tab 3: Orders
+      document.getElementById('orderCountBadge').textContent = orders.length;
+      const orderContainer = document.getElementById('ownerTabOrders');
+      if (orders.length === 0) {
+        orderContainer.innerHTML = `<div class="text-center py-8 text-gray-500 text-sm">No bookings yet. Customer orders will appear here.</div>`;
+      } else {
+        orderContainer.innerHTML = orders.map((o) => `
+          <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-4 text-xs space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-gold-400">${o.id}</span>
+              <span class="text-gray-400">${o.date}</span>
+            </div>
+            <div class="text-white font-medium text-sm">${o.product} — Size ${o.size} × ${o.qty} (₹${o.total})</div>
+            <div class="text-gray-300"><strong>${o.customerName}</strong> · ${o.phone}</div>
+            <div class="text-gray-400">${o.address}</div>
+            <div class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-gold-500/15 text-gold-300 border border-gold-500/30">${o.payment}</div>
+          </div>
+        `).join('');
+      }
+
+      // Tab 4: Ownership Form
+      document.getElementById('ownerEmailInput').value = ownerSettings.email;
+      document.getElementById('ownerPhoneInput').value = ownerSettings.phone;
+      document.getElementById('ownerUpiInput').value = ownerSettings.upi;
+      document.getElementById('ownerNewPinInput').value = ownerSettings.pin;
+    }
+
+    window.updateProductPrice = function (id) {
+      const input = document.getElementById(`priceInput-${id}`);
+      const newPrice = parseInt(input.value, 10);
+      if (isNaN(newPrice) || newPrice < 1) {
+        showToast('Please enter a valid price.');
+        return;
+      }
+      const product = products.find((p) => p.id === id);
+      if (product) {
+        product.price = newPrice;
+        saveState();
+        renderProducts();
+        showToast(`Updated price for ${product.name}`);
+      }
+    };
+
+    window.deleteProduct = function (id) {
+      products = products.filter((p) => p.id !== id);
+      saveState();
+      renderProducts();
+      renderOwnerDashboard();
+      showToast('Product removed from store.');
+    };
+
+    // Helper to read uploaded image file as Data URL
+    function readFileAsDataURL(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve('');
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('addProductForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const color = document.getElementById('newProdColor').value;
+      const isLight = color.toLowerCase() === '#dcd3c1';
+      const frontFile = document.getElementById('newProdFrontImg').files[0];
+      const backFile = document.getElementById('newProdBackImg').files[0];
+      const frontImg = await readFileAsDataURL(frontFile);
+      const backImg = await readFileAsDataURL(backFile);
+
+      const newProd = {
+        id: 'ckb-' + Date.now(),
+        name: document.getElementById('newProdName').value.trim(),
+        price: parseInt(document.getElementById('newProdPrice').value, 10),
+        color,
+        accent: isLight ? '#18181B' : '#C5A059',
+        backText: document.getElementById('newProdBackText').value.trim() || 'CKB',
+        backStyle: 'classic',
+        desc: document.getElementById('newProdDesc').value.trim() || '240 GSM Heavyweight Cotton',
+        frontImg,
+        backImg,
+      };
+      products.push(newProd);
+      saveState();
+      renderProducts();
+      renderOwnerDashboard();
+      switchOwnerTab('products');
+      document.getElementById('addProductForm').reset();
+      showToast('New product added to store!');
+    });
+
+    document.getElementById('ownershipForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      ownerSettings = {
+        email: document.getElementById('ownerEmailInput').value.trim(),
+        phone: document.getElementById('ownerPhoneInput').value.trim(),
+        upi: document.getElementById('ownerUpiInput').value.trim(),
+        pin: document.getElementById('ownerNewPinInput').value.trim() || '1234',
+      };
+      saveState();
+      updateFooterContact();
+      showToast('Ownership & order settings updated!');
+    });
+
+    // ---------- GROUP BOOKING ENQUIRY ----------
+    function populateGroupDesigns() {
+      const select = document.getElementById('groupDesign');
+      if (!select) return;
+      const current = select.value;
+      const fixed = ['Not sure yet', 'Mix of designs'];
+      select.innerHTML = '';
+      [...fixed, ...products.map((p) => p.name)].forEach((name) => {
+        const opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = name;
+        select.appendChild(opt);
+      });
+      if ([...select.options].some((o) => o.value === current)) select.value = current;
+    }
+
+    const groupForm = document.getElementById('groupEnquiryForm');
+    groupForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('groupSubmitBtn');
+      const errorEl = document.getElementById('groupFormError');
+      errorEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      try {
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(groupForm)).toString(),
+        });
+        if (!res.ok) throw new Error('Request failed: ' + res.status);
+        groupForm.reset();
+        groupForm.classList.add('hidden');
+        document.getElementById('groupEnquirySuccess').classList.remove('hidden');
+        showToast('Group enquiry sent!');
+      } catch (err) {
+        errorEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Group Enquiry';
+      }
+    });
+
+    document.getElementById('groupEnquiryAgain').addEventListener('click', () => {
+      document.getElementById('groupEnquirySuccess').classList.add('hidden');
+      groupForm.classList.remove('hidden');
+    });
+
+    // ---------- INIT ----------
+    window.addEventListener('load', () => {
+      renderProducts();
+      updateFooterContact();
+    });
+  </script>
+</body>
+</html>
